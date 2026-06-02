@@ -1,0 +1,103 @@
+package magecraft
+
+import (
+	"fmt"
+
+	"github.com/magefile/mage/sh"
+)
+
+type helmCommands struct{}
+
+var Helm helmCommands
+
+func (helmCommands) AddRepo(name, url string) error {
+	if name == "" {
+		return fmt.Errorf("repo name is required")
+	}
+	if url == "" {
+		return fmt.Errorf("repo url is required")
+	}
+
+	return sh.RunV("helm", "repo", "add", name, url)
+}
+
+func (helmCommands) UpdateRepos() error {
+	return sh.RunV("helm", "repo", "update")
+}
+
+func (helmCommands) Uninstall(releaseName string, namespace *string) error {
+	if releaseName == "" {
+		return fmt.Errorf("release name is required")
+	}
+
+	args := []string{"uninstall", releaseName}
+
+	if namespace != nil {
+		args = append(args, "--namespace", *namespace)
+	}
+
+	return sh.RunV("helm", args...)
+}
+
+type HelmUpgradeOpts struct {
+	Install           bool
+	ReleaseName       string
+	RepoName          string
+	ChartName         string
+	Version           *string
+	Namespace         *string
+	CreateNamespace   bool
+	DisableServerSide bool
+	ValuesFile        *string
+	Values            map[string]string
+}
+
+func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
+	if opts.ReleaseName == "" {
+		return fmt.Errorf("release name is required")
+	}
+	if opts.RepoName == "" {
+		return fmt.Errorf("repo name is required")
+	}
+	if opts.ChartName == "" {
+		return fmt.Errorf("chart name is required")
+	}
+
+	args := []string{"upgrade"}
+
+	if opts.Install {
+		args = append(args, "--install")
+	}
+
+	args = append(
+		args,
+		opts.ReleaseName,
+		fmt.Sprintf("%s/%s", opts.RepoName, opts.ChartName),
+	)
+
+	if opts.Version != nil {
+		args = append(args, "--version", *opts.Version)
+	}
+
+	if opts.Namespace != nil {
+		args = append(args, "--namespace", *opts.Namespace)
+	}
+
+	if opts.CreateNamespace {
+		args = append(args, "--create-namespace")
+	}
+
+	if opts.DisableServerSide {
+		args = append(args, "--server-side=false")
+	}
+
+	if opts.ValuesFile != nil {
+		args = append(args, "--values", *opts.ValuesFile)
+	}
+
+	for k, v := range opts.Values {
+		args = append(args, "--set", fmt.Sprintf("%s=%s", k, v))
+	}
+
+	return sh.RunV("helm", args...)
+}
