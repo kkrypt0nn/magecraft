@@ -56,12 +56,13 @@ func main() {
 
 ### Helm
 
-| Method                                   | Command              |
-| ---------------------------------------- | -------------------- |
-| `Helm.AddRepo(name, url)`                | `helm repo add ...`  |
-| `Helm.UpdateRepos()`                     | `helm repo update`   |
-| `Helm.Upgrade(opts)`                     | `helm upgrade ...`   |
-| `Helm.Uninstall(releaseName, namespace)` | `helm uninstall ...` |
+| Method                                   | Command                |
+| ---------------------------------------- | ---------------------- |
+| `Helm.AddRepo(name, url, forceUpdate)`   | `helm repo add ...`    |
+| `Helm.RemoveRepo(name)`                  | `helm repo remove ...` |
+| `Helm.UpdateRepos()`                     | `helm repo update`     |
+| `Helm.Upgrade(opts)`                     | `helm upgrade ...`     |
+| `Helm.Uninstall(releaseName, namespace)` | `helm uninstall ...`   |
 
 ## License
 

@@ -10,7 +10,7 @@ type helmCommands struct{}
 
 var Helm helmCommands
 
-func (helmCommands) AddRepo(name, url string) error {
+func (helmCommands) AddRepo(name, url string, forceUpdate bool) error {
 	if name == "" {
 		return fmt.Errorf("repo name is required")
 	}
@@ -18,7 +18,24 @@ func (helmCommands) AddRepo(name, url string) error {
 		return fmt.Errorf("repo url is required")
 	}
 
-	return sh.RunV("helm", "repo", "add", name, url)
+	args := []string{
+		"repo", "add",
+		name, url,
+	}
+
+	if forceUpdate {
+		args = append(args, "--force-update")
+	}
+
+	return sh.RunV("helm", args...)
+}
+
+func (helmCommands) RemoveRepo(name string) error {
+	if name == "" {
+		return fmt.Errorf("repo name is required")
+	}
+
+	return sh.RunV("helm", "repo", "remove", name)
 }
 
 func (helmCommands) UpdateRepos() error {
