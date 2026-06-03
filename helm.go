@@ -61,6 +61,7 @@ type HelmUpgradeOpts struct {
 	ReleaseName       string
 	RepoName          string
 	ChartName         string
+	ChartFile         string
 	Version           *string
 	Namespace         *string
 	CreateNamespace   bool
@@ -73,11 +74,15 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 	if opts.ReleaseName == "" {
 		return fmt.Errorf("release name is required")
 	}
-	if opts.RepoName == "" {
-		return fmt.Errorf("repo name is required")
-	}
-	if opts.ChartName == "" {
-		return fmt.Errorf("chart name is required")
+
+	var chart string
+	if opts.ChartFile != "" {
+		chart = opts.ChartFile
+	} else {
+		if opts.RepoName == "" || opts.ChartName == "" {
+			return fmt.Errorf("repo and chart name are required when chart file is not specified")
+		}
+		chart = fmt.Sprintf("%s/%s", opts.RepoName, opts.ChartName)
 	}
 
 	args := []string{"upgrade"}
@@ -89,7 +94,7 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 	args = append(
 		args,
 		opts.ReleaseName,
-		fmt.Sprintf("%s/%s", opts.RepoName, opts.ChartName),
+		chart,
 	)
 
 	if opts.Version != nil {
