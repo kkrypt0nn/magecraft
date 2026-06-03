@@ -9,8 +9,10 @@ import (
 
 type goCommands struct{}
 
+// Go provides methods for common go commands
 var Go goCommands
 
+// GoBuildOpts are the options that can be passed to the `Build` method
 type GoBuildOpts struct {
 	Target  string
 	Output  *string
@@ -18,6 +20,7 @@ type GoBuildOpts struct {
 	Tags    []string
 }
 
+// Build builds a Go binary
 func (goCommands) Build(opts GoBuildOpts) error {
 	if opts.Target == "" {
 		return fmt.Errorf("target is required")

@@ -39,14 +39,21 @@ func main() {
 
 ## Supported Commands
 
+### Binary
+
+| Method             | Command           |
+| ------------------ | ----------------- |
+| `Binary.Run(opts)` | Executes a binary |
+
 ### Docker
 
-| Method                                  | Command            |
-| --------------------------------------- | ------------------ |
-| `Docker.BuildImage(opts)`               | `docker build ...` |
-| `Docker.RunContainer(opts)`             | `docker run ...`   |
-| `Docker.ExecInContainer(name, args...)` | `docker exec ...`  |
-| `Docker.RemoveContainer(name)`          | `docker rm -f ...` |
+| Method                                  | Command              |
+| --------------------------------------- | -------------------- |
+| `Docker.BuildImage(opts)`               | `docker build ...`   |
+| `Docker.RunContainer(opts)`             | `docker run ...`     |
+| `Docker.ExecInContainer(name, args...)` | `docker exec ...`    |
+| `Docker.StopContainer(name)`            | `docker stop ...`    |
+| `Docker.RemoveContainer(name, force)`   | `docker rm [-f] ...` |
 
 ### Go
 
@@ -61,8 +68,16 @@ func main() {
 | `Helm.AddRepo(name, url, forceUpdate)`   | `helm repo add ...`    |
 | `Helm.RemoveRepo(name)`                  | `helm repo remove ...` |
 | `Helm.UpdateRepos()`                     | `helm repo update`     |
-| `Helm.Upgrade(opts)`                     | `helm upgrade ...`     |
 | `Helm.Uninstall(releaseName, namespace)` | `helm uninstall ...`   |
+| `Helm.Upgrade(opts)`                     | `helm upgrade ...`     |
+
+### Minikube
+
+| Method                      | Command                   |
+| --------------------------- | ------------------------- |
+| `Minikube.Start()`          | `minikube start`          |
+| `Minikube.LoadImage(image)` | `minikube image load ...` |
+| `Minikube.Delete()`         | `minikube delete`         |
 
 ## License
 

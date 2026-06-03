@@ -8,8 +8,10 @@ import (
 
 type helmCommands struct{}
 
+// Helm provides methods for common helm commands
 var Helm helmCommands
 
+// AddRepo adds a Helm repository
 func (helmCommands) AddRepo(name, url string, forceUpdate bool) error {
 	if name == "" {
 		return fmt.Errorf("repo name is required")
@@ -30,6 +32,7 @@ func (helmCommands) AddRepo(name, url string, forceUpdate bool) error {
 	return sh.RunV("helm", args...)
 }
 
+// RemoveRepo removes a Helm repository
 func (helmCommands) RemoveRepo(name string) error {
 	if name == "" {
 		return fmt.Errorf("repo name is required")
@@ -38,10 +41,12 @@ func (helmCommands) RemoveRepo(name string) error {
 	return sh.RunV("helm", "repo", "remove", name)
 }
 
+// UpdateRepos updates all Helm repositories
 func (helmCommands) UpdateRepos() error {
 	return sh.RunV("helm", "repo", "update")
 }
 
+// Uninstall uninstalls a Helm release
 func (helmCommands) Uninstall(releaseName string, namespace *string) error {
 	if releaseName == "" {
 		return fmt.Errorf("release name is required")
@@ -56,6 +61,7 @@ func (helmCommands) Uninstall(releaseName string, namespace *string) error {
 	return sh.RunV("helm", args...)
 }
 
+// HelmUpgradeOpts are the options that can be passed to the `Upgrade` method
 type HelmUpgradeOpts struct {
 	Install           bool
 	ReleaseName       string
@@ -71,6 +77,7 @@ type HelmUpgradeOpts struct {
 	StringValues      map[string]string
 }
 
+// Upgrade installs or upgrades a Helm release
 func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 	if opts.ReleaseName == "" {
 		return fmt.Errorf("release name is required")

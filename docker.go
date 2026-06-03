@@ -8,8 +8,10 @@ import (
 
 type dockerCommands struct{}
 
+// Docker provides methods for common docker commands
 var Docker dockerCommands
 
+// DockerBuildImageOpts are the options that can be passed to the `BuildImage` method
 type DockerBuildImageOpts struct {
 	Dockerfile   string
 	ImageName    string
@@ -18,6 +20,7 @@ type DockerBuildImageOpts struct {
 	BuildArgs    map[string]string
 }
 
+// BuildImage builds a Docker image
 func (dockerCommands) BuildImage(opts DockerBuildImageOpts) error {
 	if opts.ImageName == "" {
 		return fmt.Errorf("image name is required")
@@ -48,6 +51,7 @@ func (dockerCommands) BuildImage(opts DockerBuildImageOpts) error {
 	return sh.RunV("docker", args...)
 }
 
+// DockerRunContainerOpts are the options that can be passed to the `RunContainer` method
 type DockerRunContainerOpts struct {
 	Name      string
 	Image     string
@@ -57,6 +61,7 @@ type DockerRunContainerOpts struct {
 	ExtraArgs []string
 }
 
+// RunContainer runs a Docker container
 func (dockerCommands) RunContainer(opts DockerRunContainerOpts) error {
 	if opts.Name == "" {
 		return fmt.Errorf("container name is required")
@@ -89,6 +94,7 @@ func (dockerCommands) RunContainer(opts DockerRunContainerOpts) error {
 	return sh.RunV("docker", args...)
 }
 
+// ExecInContainer executes a command in a Docker container
 func (dockerCommands) ExecInContainer(name string, extraArgs ...string) error {
 	if name == "" {
 		return fmt.Errorf("container name is required")
@@ -104,10 +110,12 @@ func (dockerCommands) ExecInContainer(name string, extraArgs ...string) error {
 	return sh.RunV("docker", args...)
 }
 
+// StopContainer stops a Docker container
 func (dockerCommands) StopContainer(name string) error {
 	return sh.RunV("docker", "stop", name)
 }
 
+// RemoveContainer removes a Docker container
 func (dockerCommands) RemoveContainer(name string, force bool) error {
 	args := []string{"rm"}
 
