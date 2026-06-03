@@ -68,6 +68,7 @@ type HelmUpgradeOpts struct {
 	DisableServerSide bool
 	ValuesFile        *string
 	Values            map[string]string
+	StringValues      map[string]string
 }
 
 func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
@@ -119,6 +120,10 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 
 	for k, v := range opts.Values {
 		args = append(args, "--set", fmt.Sprintf("%s=%s", k, v))
+	}
+
+	for k, v := range opts.StringValues {
+		args = append(args, "--set-string", fmt.Sprintf("%s=%s", k, v))
 	}
 
 	return sh.RunV("helm", args...)
