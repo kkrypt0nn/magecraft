@@ -15,3 +15,7 @@ func (minikubeCommands) Start() error {
 func (minikubeCommands) LoadImage(image string) error {
 	return sh.RunV("minikube", "image", "load", image)
 }
+
+func (minikubeCommands) Delete() error {
+	return sh.RunV("minikube", "delete")
+}

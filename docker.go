@@ -104,6 +104,18 @@ func (dockerCommands) ExecInContainer(name string, extraArgs ...string) error {
 	return sh.RunV("docker", args...)
 }
 
-func (dockerCommands) RemoveContainer(name string) error {
-	return sh.RunV("docker", "rm", "-f", name)
+func (dockerCommands) StopContainer(name string) error {
+	return sh.RunV("docker", "stop", name)
+}
+
+func (dockerCommands) RemoveContainer(name string, force bool) error {
+	args := []string{"rm"}
+
+	if force {
+		args = append(args, "-f")
+	}
+
+	args = append(args, name)
+
+	return sh.RunV("docker", args...)
 }
