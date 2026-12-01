@@ -18,6 +18,7 @@ type DockerBuildImageOpts struct {
 	ImageVersion string
 	Context      string
 	BuildArgs    map[string]string
+	ExtraArgs    []string
 }
 
 // BuildImage builds a Docker image
@@ -47,6 +48,8 @@ func (dockerCommands) BuildImage(opts DockerBuildImageOpts) error {
 		"-t", fmt.Sprintf("%s:%s", opts.ImageName, opts.ImageVersion),
 		opts.Context,
 	)
+
+	args = append(args, opts.ExtraArgs...)
 
 	return sh.RunV("docker", args...)
 }

@@ -1,7 +1,6 @@
 # magecraft
 
 [![Go Reference Badge](https://pkg.go.dev/badge/github.com/kkrypt0nn/magecraft.svg)](https://pkg.go.dev/github.com/kkrypt0nn/magecraft)
-[![Go Report Card Badge](https://goreportcard.com/badge/github.com/kkrypt0nn/magecraft)](https://goreportcard.com/report/github.com/kkrypt0nn/magecraft)
 [![Last Commit Badge](https://img.shields.io/github/last-commit/kkrypt0nn/magecraft)](https://github.com/kkrypt0nn/magecraft/commits/main)
 [![Conventional Commits Badge](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org/en/v1.0.0/)
 [![Discord Server Badge](https://img.shields.io/discord/1358456011316396295?logo=discord)](https://discord.gg/xj6y5ZaTMr)
@@ -60,6 +59,7 @@ func main() {
 | Method           | Command        |
 | ---------------- | -------------- |
 | `Go.Build(opts)` | `go build ...` |
+| `Go.Run(opts)`   | `go run ...`   |
 
 ### Helm
 
@@ -75,8 +75,9 @@ func main() {
 
 | Method                      | Command                   |
 | --------------------------- | ------------------------- |
-| `Minikube.Start()`          | `minikube start`          |
+| `Minikube.Start(opts)`      | `minikube start ...`      |
 | `Minikube.LoadImage(image)` | `minikube image load ...` |
+| `Minikube.Stop()`           | `minikube stop`           |
 | `Minikube.Delete()`         | `minikube delete`         |
 
 ## License

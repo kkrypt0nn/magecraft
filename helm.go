@@ -68,13 +68,15 @@ type HelmUpgradeOpts struct {
 	RepoName          string
 	ChartName         string
 	ChartFile         string
-	Version           *string
-	Namespace         *string
+	ChartURL          string
+	Version           string
+	Namespace         string
 	CreateNamespace   bool
 	DisableServerSide bool
-	ValuesFile        *string
+	ValuesFile        string
 	Values            map[string]string
 	StringValues      map[string]string
+	ExtraArgs         []string
 }
 
 // Upgrade installs or upgrades a Helm release
@@ -84,13 +86,15 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 	}
 
 	var chart string
-	if opts.ChartFile != "" {
+	switch {
+	case opts.ChartFile != "":
 		chart = opts.ChartFile
-	} else {
-		if opts.RepoName == "" || opts.ChartName == "" {
-			return fmt.Errorf("repo and chart name are required when chart file is not specified")
-		}
+	case opts.ChartURL != "":
+		chart = opts.ChartURL
+	case opts.RepoName != "" && opts.ChartName != "":
 		chart = fmt.Sprintf("%s/%s", opts.RepoName, opts.ChartName)
+	default:
+		return fmt.Errorf("chart file, chart URL or repo and chart name are required")
 	}
 
 	args := []string{"upgrade"}
@@ -105,12 +109,12 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 		chart,
 	)
 
-	if opts.Version != nil {
-		args = append(args, "--version", *opts.Version)
+	if opts.Version != "" {
+		args = append(args, "--version", opts.Version)
 	}
 
-	if opts.Namespace != nil {
-		args = append(args, "--namespace", *opts.Namespace)
+	if opts.Namespace != "" {
+		args = append(args, "--namespace", opts.Namespace)
 	}
 
 	if opts.CreateNamespace {
@@ -121,8 +125,8 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 		args = append(args, "--server-side=false")
 	}
 
-	if opts.ValuesFile != nil {
-		args = append(args, "--values", *opts.ValuesFile)
+	if opts.ValuesFile != "" {
+		args = append(args, "--values", opts.ValuesFile)
 	}
 
 	for k, v := range opts.Values {
@@ -132,6 +136,8 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 	for k, v := range opts.StringValues {
 		args = append(args, "--set-string", fmt.Sprintf("%s=%s", k, v))
 	}
+
+	args = append(args, opts.ExtraArgs...)
 
 	return sh.RunV("helm", args...)
 }
