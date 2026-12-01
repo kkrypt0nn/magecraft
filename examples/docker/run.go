@@ -7,10 +7,7 @@ func main() {
 		Name:  "sftp",
 		Image: "atmoz/sftp",
 		Ports: []string{"2222:22"},
-		ExtraArgs: []string{
-			"foo:bar:::baz",
-		},
-	}); err != nil {
+	}, "foo:bar:::baz"); err != nil {
 		panic(err)
 	}
 }

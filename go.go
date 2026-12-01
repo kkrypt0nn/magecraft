@@ -14,15 +14,14 @@ var Go goCommands
 
 // GoBuildOpts are the options that can be passed to the `Build` method
 type GoBuildOpts struct {
-	Target    string
-	Output    string
-	LdFlags   []string
-	Tags      []string
-	ExtraArgs []string
+	Target  string
+	Output  string
+	LdFlags []string
+	Tags    []string
 }
 
 // Build builds a Go binary
-func (goCommands) Build(opts GoBuildOpts) error {
+func (goCommands) Build(opts GoBuildOpts, extraArgs ...string) error {
 	if opts.Target == "" {
 		return fmt.Errorf("target is required")
 	}
@@ -42,20 +41,20 @@ func (goCommands) Build(opts GoBuildOpts) error {
 	}
 
 	args = append(args, opts.Target)
-	args = append(args, opts.ExtraArgs...)
+
+	args = append(args, extraArgs...)
 
 	return sh.RunV("go", args...)
 }
 
-// GoRunOpts are the options that can be passed to the Run method
+// GoRunOpts are the options that can be passed to the `Run` method
 type GoRunOpts struct {
-	Target    string
-	Tags      []string
-	ExtraArgs []string
+	Target string
+	Tags   []string
 }
 
 // Run runs a Go program
-func (goCommands) Run(opts GoRunOpts) error {
+func (goCommands) Run(opts GoRunOpts, extraArgs ...string) error {
 	if opts.Target == "" {
 		return fmt.Errorf("target is required")
 	}
@@ -67,7 +66,8 @@ func (goCommands) Run(opts GoRunOpts) error {
 	}
 
 	args = append(args, opts.Target)
-	args = append(args, opts.ExtraArgs...)
+
+	args = append(args, extraArgs...)
 
 	return sh.RunV("go", args...)
 }

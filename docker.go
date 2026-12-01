@@ -18,11 +18,10 @@ type DockerBuildImageOpts struct {
 	ImageVersion string
 	Context      string
 	BuildArgs    map[string]string
-	ExtraArgs    []string
 }
 
 // BuildImage builds a Docker image
-func (dockerCommands) BuildImage(opts DockerBuildImageOpts) error {
+func (dockerCommands) BuildImage(opts DockerBuildImageOpts, extraArgs ...string) error {
 	if opts.ImageName == "" {
 		return fmt.Errorf("image name is required")
 	}
@@ -33,6 +32,7 @@ func (dockerCommands) BuildImage(opts DockerBuildImageOpts) error {
 	if opts.Dockerfile == "" {
 		opts.Dockerfile = "Dockerfile"
 	}
+
 	if opts.Context == "" {
 		opts.Context = "."
 	}
@@ -49,23 +49,22 @@ func (dockerCommands) BuildImage(opts DockerBuildImageOpts) error {
 		opts.Context,
 	)
 
-	args = append(args, opts.ExtraArgs...)
+	args = append(args, extraArgs...)
 
 	return sh.RunV("docker", args...)
 }
 
 // DockerRunContainerOpts are the options that can be passed to the `RunContainer` method
 type DockerRunContainerOpts struct {
-	Name      string
-	Image     string
-	Ports     []string
-	Volumes   []string
-	Env       map[string]string
-	ExtraArgs []string
+	Name    string
+	Image   string
+	Ports   []string
+	Volumes []string
+	Env     map[string]string
 }
 
 // RunContainer runs a Docker container
-func (dockerCommands) RunContainer(opts DockerRunContainerOpts) error {
+func (dockerCommands) RunContainer(opts DockerRunContainerOpts, extraArgs ...string) error {
 	if opts.Name == "" {
 		return fmt.Errorf("container name is required")
 	}
@@ -92,7 +91,8 @@ func (dockerCommands) RunContainer(opts DockerRunContainerOpts) error {
 	}
 
 	args = append(args, opts.Image)
-	args = append(args, opts.ExtraArgs...)
+
+	args = append(args, extraArgs...)
 
 	return sh.RunV("docker", args...)
 }
@@ -108,6 +108,7 @@ func (dockerCommands) ExecInContainer(name string, extraArgs ...string) error {
 		"-ti",
 		name,
 	}
+
 	args = append(args, extraArgs...)
 
 	return sh.RunV("docker", args...)
@@ -115,11 +116,19 @@ func (dockerCommands) ExecInContainer(name string, extraArgs ...string) error {
 
 // StopContainer stops a Docker container
 func (dockerCommands) StopContainer(name string) error {
+	if name == "" {
+		return fmt.Errorf("container name is required")
+	}
+
 	return sh.RunV("docker", "stop", name)
 }
 
 // RemoveContainer removes a Docker container
 func (dockerCommands) RemoveContainer(name string, force bool) error {
+	if name == "" {
+		return fmt.Errorf("container name is required")
+	}
+
 	args := []string{"rm"}
 
 	if force {

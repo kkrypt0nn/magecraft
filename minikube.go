@@ -20,11 +20,10 @@ type MinikubeStartOpts struct {
 	DiskSize          string
 	KubernetesVersion string
 	CNI               string
-	ExtraArgs         []string
 }
 
 // Start starts a Minikube cluster
-func (minikubeCommands) Start(opts MinikubeStartOpts) error {
+func (minikubeCommands) Start(opts MinikubeStartOpts, extraArgs ...string) error {
 	args := []string{"start"}
 
 	if opts.Driver != "" {
@@ -55,7 +54,7 @@ func (minikubeCommands) Start(opts MinikubeStartOpts) error {
 		args = append(args, "--cni="+opts.CNI)
 	}
 
-	args = append(args, opts.ExtraArgs...)
+	args = append(args, extraArgs...)
 
 	return sh.RunV("minikube", args...)
 }

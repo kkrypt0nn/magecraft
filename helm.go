@@ -76,11 +76,10 @@ type HelmUpgradeOpts struct {
 	ValuesFile        string
 	Values            map[string]string
 	StringValues      map[string]string
-	ExtraArgs         []string
 }
 
 // Upgrade installs or upgrades a Helm release
-func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
+func (helmCommands) Upgrade(opts HelmUpgradeOpts, extraArgs ...string) error {
 	if opts.ReleaseName == "" {
 		return fmt.Errorf("release name is required")
 	}
@@ -137,7 +136,7 @@ func (helmCommands) Upgrade(opts HelmUpgradeOpts) error {
 		args = append(args, "--set-string", fmt.Sprintf("%s=%s", k, v))
 	}
 
-	args = append(args, opts.ExtraArgs...)
+	args = append(args, extraArgs...)
 
 	return sh.RunV("helm", args...)
 }

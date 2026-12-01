@@ -27,10 +27,7 @@ func main() {
 		Name:  "sftp",
 		Image: "atmoz/sftp",
 		Ports: []string{"2222:22"},
-		ExtraArgs: []string{
-			"foo:bar:::baz",
-		},
-	}); err != nil {
+	}, "foo:bar:::baz"); err != nil {
 		panic(err)
 	}
 }
@@ -40,26 +37,71 @@ func main() {
 
 ### Binary
 
-| Method             | Command           |
-| ------------------ | ----------------- |
-| `Binary.Run(opts)` | Executes a binary |
+| Method                                | Command           |
+| ------------------------------------- | ----------------- |
+| `Binary.Run(path, env, extraArgs...)` | Executes a binary |
+
+### Cargo
+
+| Method                                     | Command             |
+| ------------------------------------------ | ------------------- |
+| `Cargo.Build(extraArgs...)`                | `cargo build ...`   |
+| `Cargo.Check(extraArgs...)`                | `cargo check ...`   |
+| `Cargo.Run(extraArgs...)`                  | `cargo run ...`     |
+| `Cargo.Test(extraArgs...)`                 | `cargo test ...`    |
+| `Cargo.Clean(extraArgs...)`                | `cargo clean ...`   |
+| `Cargo.Publish(extraArgs...)`              | `cargo publish ...` |
+| `Cargo.Install(packageName, extraArgs...)` | `cargo install ...` |
+| `Cargo.Add(dependency, extraArgs...)`      | `cargo add ...`     |
+| `Cargo.Remove(dependency, extraArgs...)`   | `cargo remove ...`  |
 
 ### Docker
 
-| Method                                  | Command              |
-| --------------------------------------- | -------------------- |
-| `Docker.BuildImage(opts)`               | `docker build ...`   |
-| `Docker.RunContainer(opts)`             | `docker run ...`     |
-| `Docker.ExecInContainer(name, args...)` | `docker exec ...`    |
-| `Docker.StopContainer(name)`            | `docker stop ...`    |
-| `Docker.RemoveContainer(name, force)`   | `docker rm [-f] ...` |
+| Method                                       | Command              |
+| -------------------------------------------- | -------------------- |
+| `Docker.BuildImage(opts, extraArgs...)`      | `docker build ...`   |
+| `Docker.RunContainer(opts, extraArgs...)`    | `docker run ...`     |
+| `Docker.ExecInContainer(name, extraArgs...)` | `docker exec ...`    |
+| `Docker.StopContainer(name)`                 | `docker stop ...`    |
+| `Docker.RemoveContainer(name, force)`        | `docker rm [-f] ...` |
+
+### Git
+
+| Method                                              | Command                            |
+| --------------------------------------------------- | ---------------------------------- |
+| `Git.Init(directory, extraArgs...)`                 | `git init ...`                     |
+| `Git.Clone(opts, extraArgs...)`                     | `git clone ...`                    |
+| `Git.Checkout(branch, extraArgs...)`                | `git checkout ...`                 |
+| `Git.Pull(remote, branch, extraArgs...)`            | `git pull ...`                     |
+| `Git.Push(remote, branch, force, extraArgs...)`     | `git push ...`                     |
+| `Git.Fetch(remote, extraArgs...)`                   | `git fetch ...`                    |
+| `Git.Add(files...)`                                 | `git add ...`                      |
+| `Git.Commit(message, all, amend, extraArgs...)`     | `git commit ...`                   |
+| `Git.TagCreate(name, message, force, extraArgs...)` | `git tag ...`                      |
+| `Git.TagDelete(name)`                               | `git tag -d ...`                   |
+| `Git.TagPush(tag, remote)`                          | `git push ...`                     |
+| `Git.BranchCreate(name, force, extraArgs...)`       | `git branch ...`                   |
+| `Git.BranchDelete(name, force)`                     | `git branch -d/-D ...`             |
+| `Git.Merge(branch, extraArgs...)`                   | `git merge ...`                    |
+| `Git.MergeAbort()`                                  | `git merge --abort`                |
+| `Git.Reset(mode, target, extraArgs...)`             | `git reset ...`                    |
+| `Git.Clean(extraArgs...)`                           | `git clean ...`                    |
+| `Git.CherryPick(commit, extraArgs...)`              | `git cherry-pick ...`              |
+| `Git.Rebase(branch, extraArgs...)`                  | `git rebase ...`                   |
+| `Git.RebaseAbort()`                                 | `git rebase --abort`               |
+| `Git.ApplyPatch(patch, extraArgs...)`               | `git apply ...`                    |
+| `Git.SetUpstream(remote, branch)`                   | `git branch --set-upstream-to ...` |
+| `Git.RemoteAdd(name, url)`                          | `git remote add ...`               |
+| `Git.RemoteRemove(name)`                            | `git remote remove ...`            |
+| `Git.RemoteRename(oldName, newName)`                | `git remote rename ...`            |
+| `Git.Revert(commit, extraArgs...)`                  | `git revert ...`                   |
 
 ### Go
 
-| Method           | Command        |
-| ---------------- | -------------- |
-| `Go.Build(opts)` | `go build ...` |
-| `Go.Run(opts)`   | `go run ...`   |
+| Method                         | Command        |
+| ------------------------------ | -------------- |
+| `Go.Build(opts, extraArgs...)` | `go build ...` |
+| `Go.Run(opts, extraArgs...)`   | `go run ...`   |
 
 ### Helm
 
@@ -69,16 +111,49 @@ func main() {
 | `Helm.RemoveRepo(name)`                  | `helm repo remove ...` |
 | `Helm.UpdateRepos()`                     | `helm repo update`     |
 | `Helm.Uninstall(releaseName, namespace)` | `helm uninstall ...`   |
-| `Helm.Upgrade(opts)`                     | `helm upgrade ...`     |
+| `Helm.Upgrade(opts, extraArgs...)`       | `helm upgrade ...`     |
+
+### Kubectl
+
+| Method                                              | Command                          |
+| --------------------------------------------------- | -------------------------------- |
+| `Kubectl.Apply(opts, extraArgs...)`                 | `kubectl apply ...`              |
+| `Kubectl.Delete(opts, extraArgs...)`                | `kubectl delete ...`             |
+| `Kubectl.Wait(opts, extraArgs...)`                  | `kubectl wait ...`               |
+| `Kubectl.CreateNamespace(name)`                     | `kubectl create namespace ...`   |
+| `Kubectl.DeleteNamespace(name)`                     | `kubectl delete namespace ...`   |
+| `Kubectl.UseContext(name)`                          | `kubectl config use-context ...` |
+| `Kubectl.SetNamespace(namespace)`                   | `kubectl config set-context ...` |
+| `Kubectl.RolloutRestart(resource, name, namespace)` | `kubectl rollout restart ...`    |
+| `Kubectl.RolloutUndo(resource, name, namespace)`    | `kubectl rollout undo ...`       |
+| `Kubectl.Exec(opts)`                                | `kubectl exec ...`               |
+| `Kubectl.Label(opts)`                               | `kubectl label ...`              |
+
+### Make
+
+| Method                                      | Command    |
+| ------------------------------------------- | ---------- |
+| `Make.Run(target, directory, extraArgs...)` | `make ...` |
 
 ### Minikube
 
-| Method                      | Command                   |
-| --------------------------- | ------------------------- |
-| `Minikube.Start(opts)`      | `minikube start ...`      |
-| `Minikube.LoadImage(image)` | `minikube image load ...` |
-| `Minikube.Stop()`           | `minikube stop`           |
-| `Minikube.Delete()`         | `minikube delete`         |
+| Method                               | Command                   |
+| ------------------------------------ | ------------------------- |
+| `Minikube.Start(opts, extraArgs...)` | `minikube start ...`      |
+| `Minikube.LoadImage(image)`          | `minikube image load ...` |
+| `Minikube.Stop()`                    | `minikube stop`           |
+| `Minikube.Delete()`                  | `minikube delete`         |
+
+### NPM
+
+| Method                                                    | Command             |
+| --------------------------------------------------------- | ------------------- |
+| `NPM.Run(script, extraArgs...)`                           | `npm run ...`       |
+| `NPM.Install(packageName, global, saveDev, extraArgs...)` | `npm install ...`   |
+| `NPM.Uninstall(packageName, global, extraArgs...)`        | `npm uninstall ...` |
+| `NPM.Update(packageName, extraArgs...)`                   | `npm update ...`    |
+| `NPM.CI(extraArgs...)`                                    | `npm ci ...`        |
+| `NPM.Publish(tag, access, extraArgs...)`                  | `npm publish ...`   |
 
 ## License
 
